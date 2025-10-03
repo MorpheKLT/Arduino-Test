@@ -1,0 +1,26 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "C:/Users/swy/Documents/Arduino/libraries/**",
+                "C:/Users/swy/AppData/Local/Arduino15/packages/arduino/hardware/mbed_nano/4.4.1/libraries/**",
+                "C:/Users/swy/AppData/Local/Arduino15/packages/arduino/hardware/mbed_nano/4.4.1/cores/arduino/**",
+                "C:/Users/swy/AppData/Local/Arduino15/packages/arduino/hardware/mbed_nano/4.4.1/cores/arduino/mbed/targets/TARGET_RASPBERRYPI/**",
+                "C:/Users/swy/AppData/Local/Arduino15/packages/arduino/hardware/mbed_nano/4.4.1/variants/NANO_RP2040_CONNECT/**"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "windowsSdkVersion": "10.0.22621.0",
+            "compilerPath": "cl.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-msvc-x64"
+        }
+    ],
+    "version": 4
+}
