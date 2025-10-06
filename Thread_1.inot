@@ -27,26 +27,18 @@ void loop() {
     AGT_ready = 0U;
     if (INT_mode = SENSOR_GYRO){
       AGT_IMU.readGyroscope(Gx, Gy, Gz);
-      Serial.block();
-      Serial.println("Gyroscope data: ");
-      Serial.print(Gx);
-      Serial.print('\t');
-      Serial.print(Gy);
-      Serial.print('\t');
-      Serial.println(Gz);
-      Serial.println();
-      Serial.unblock();
-    }else if (INT_mode = SENSOR_ACCEL){
-      AGT_IMU.readAcceleration(Ax, Ay, Az);
-      Serial.block();
-      Serial.println("Accelerometer data: ");
-      Serial.print(Ax);
-      Serial.print('\t');
-      Serial.print(Ay);
-      Serial.print('\t');
-      Serial.println(Az);
-      Serial.println();
-      Serial.unblock();
+      Gx_shared.push(Gx);
+      Gy_shared.push(Gy);
+      Gz_shared.push(Gz);
+      // Serial.block();
+      // Serial.println("Gyroscope data: ");
+      // Serial.print(Gx);
+      // Serial.print('\t');
+      // Serial.print(Gy);
+      // Serial.print('\t');
+      // Serial.println(Gz);
+      // Serial.println();
+      // Serial.unblock();
     }
   }
 
