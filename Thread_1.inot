@@ -1,45 +1,88 @@
-#include "src/include/accgyrtpr.h"
+#include <Adafruit_GFX.h>    // Core graphics library
+#include <Adafruit_ST7789.h> // Hardware-specific library for ST7789
+#include <SPI.h>
 
-float Ax, Ay, Az;
-float Gx, Gy, Gz;
+#define TFT_CS        5
+#define TFT_RST       8 // Or set to -1 and connect to Arduino RESET pin
+#define TFT_DC        9
+#define TFT_MOSI      11  // Data out
+#define TFT_SCLK      13  // Clock out
+Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
 
-SensorType INT_mode = SENSOR_GYRO;
-
-void setup() {
-  // Force INT1 of LSM6DSOX low in order to enable I2C
-  pinMode(AGT_INT_1, OUTPUT);
-  digitalWrite(AGT_INT_1, LOW);
-  delay(200);
-
+void setup(void){
   Serial.begin(9600);
   while(!Serial);
-
-  if (!AGT_IMU.begin(INT_mode)) {
-    while (1);
-  }
-
-  pinMode(AGT_INT_1, INPUT);
-  attachInterrupt(AGT_INT_1, AGT_INT_1_cb, RISING);
+  // OR use this initializer (uncomment) if using a 2.0" 320x240 TFT:
+  tft.init(240, 320);           // Init ST7789 320x240
+  tft.setRotation(1);
+  tft.setTextWrap(false);
+  tft.fillScreen(ST77XX_BLACK);
+  tft.setTextColor(ST77XX_BLUE);
+  tft.setTextSize(1);
+  tft.setCursor(0, 30);
+  tft.print("Roll:");
+  tft.setCursor(0, 60);
+  tft.print("Pitch:");
 }
-
-void loop() {
-  if (AGT_ready == 1U){
-    AGT_ready = 0U;
-    if (INT_mode = SENSOR_GYRO){
-      AGT_IMU.readGyroscope(Gx, Gy, Gz);
-      Gx_shared.push(Gx);
-      Gy_shared.push(Gy);
-      Gz_shared.push(Gz);
-      // Serial.block();
-      // Serial.println("Gyroscope data: ");
-      // Serial.print(Gx);
-      // Serial.print('\t');
-      // Serial.print(Gy);
-      // Serial.print('\t');
-      // Serial.println(Gz);
-      // Serial.println();
-      // Serial.unblock();
-    }
-  }
-
+void loop(){
+    float r = roll.pop();
+    float p = pitch.pop();
+    tft.fillRect(60, 30, 60, 10, ST77XX_BLACK);
+    tft.setCursor(60, 30);
+    tft.print(r);
+    tft.fillRect(60, 60, 60, 10, ST77XX_BLACK);
+    tft.setCursor(60, 60);
+    tft.print(p);
+    // delay(10);
 }
+// #include <PDM.h>
+// #include <SD.h>
+
+// const int SAMPLE_RATE = 20000;
+// const int CHANNELS = 1;
+// short sampleBuffer[512];
+// volatile int samplesRead = 0;
+
+// unsigned long startMillis;
+// const unsigned long RECORD_TIME = 1UL * 60UL * 1000UL; // 5 分钟
+// File af;
+
+// void onPDMdata() {
+//   int bytesAvailable = PDM.available();
+//   PDM.read(sampleBuffer, bytesAvailable);
+//   samplesRead = bytesAvailable / 2;
+// }
+
+// void setup() {
+//   Serial.begin(9600);
+//   while (!Serial);
+//   af = f.pop();
+//   PDM.onReceive(onPDMdata);
+//   PDM.setGain(30);
+//   if (!PDM.begin(CHANNELS, SAMPLE_RATE)) {
+//     Serial.println("PDM start failed!");
+//     while (1);
+//   }
+
+//   Serial.println("Record started!");
+//   startMillis = millis();
+// }
+
+// void loop() {
+//   if (samplesRead) {
+//     for (int i = 0; i < samplesRead; i++) {
+//       char* p = (char*) &sampleBuffer[i];
+//       Sample_queue.push(p[0]);
+//       Sample_queue.push(p[1]);
+//     }
+//     samplesRead = 0;
+//   }
+
+//   if (millis() - startMillis >= RECORD_TIME) {
+//     Serial.println("Recording finished");
+//     PDM.end();
+//     delay(10000);
+//     af.close();
+//     while (1);
+//   }
+// }
